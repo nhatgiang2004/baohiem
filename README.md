@@ -2,11 +2,14 @@
 
 **Mở app:** https://nhatgiang2004.github.io/baohiem/
 
+**Lấy mã nguồn để dán vào Apps Script:** https://nhatgiang2004.github.io/baohiem/ma-nguon.html
+
 | File | Vai trò |
 |---|---|
 | `index.html` | Trang mở app: màn chờ, rồi nhúng app Google Apps Script (biến `APP_URL`). Hỗ trợ cài lên điện thoại |
 | `manifest.json`, `sw.js`, `icon/` | Cài app lên màn hình chính (tên, biểu tượng) |
 | `version.json` | Số phiên bản mới nhất: app của Quản trị đọc để hiện "Có phiên bản mới" |
+| `ma-nguon.html` | Trang sao chép Code.gs / Index bản mới nhất (kèm có gì mới) |
 | `src/Code.gs` | Dán vào file **Code.gs** trong Apps Script |
 | `src/Index.html` | Dán vào file HTML tên **Index** trong Apps Script |
 | `src/HUONG-DAN-CAI-DAT.md` | Cài đặt, triển khai, phân quyền, nhập DS tái tục, DANHMUC, phân giao |

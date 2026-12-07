@@ -77,6 +77,8 @@ Vào mục **Cấu hình** trên thanh bên:
 
 ## Cập nhật phiên bản mới (Quản trị)
 
+**Trang mã nguồn:** https://nhatgiang2004.github.io/baohiem/ma-nguon.html: xem phiên bản mới nhất, có gì mới, nút **Sao chép Code.gs** / **Sao chép Index** để dán vào Apps Script.
+
 App tự so với bản mới nhất đăng trên GitHub (`baohiem/version.json` trên GitHub Pages). Khi có bản mới, Quản trị thấy thanh **"Có phiên bản mới …"** ở đầu trang. Bấm **Xem & cập nhật**:
 1. **Mở Apps Script** (nút có sẵn).
 2. **Tải Code.gs** → bấm lần nữa để **sao chép** → dán đè vào Code.gs. Làm tương tự với **Index**.

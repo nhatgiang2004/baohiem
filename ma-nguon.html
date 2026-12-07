@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mã nguồn · Tái tục Bảo hiểm</title>
+<link rel="icon" type="image/png" href="./icon/baohiem-192.png?v=1">
+<style>
+  :root{--bg:#f3f5f9;--card:#fff;--ink:#0f1b2d;--muted:#64748b;--line:#e3e8ef;--accent:#0d8a8f;--accent-soft:#e3f4f4;--good:#16834a;--good-soft:#e3f5ea;--bad:#c0352b;--bad-soft:#fde8e6;--navy:#0c1f38}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:linear-gradient(135deg,#1b3a63,var(--navy));color:#fff;padding:28px 20px}
+  .wrap{max-width:860px;margin:0 auto}
+  header .wrap{display:flex;gap:16px;align-items:center}
+  header img{width:56px;height:56px;border-radius:14px;flex:none}
+  header h1{margin:0;font-size:22px}
+  header p{margin:2px 0 0;color:#b8c7da;font-size:13.5px}
+  main{padding:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,27,45,.05)}
+  .ver{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .ver b{font-size:20px}
+  .chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:12.5px}
+  ul.notes{margin:10px 0 0;padding-left:20px}
+  .files{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .file h2{margin:0 0 2px;font-size:17px;display:flex;gap:8px;align-items:center}
+  .file .to{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .file .meta{font-size:12.5px;color:var(--muted);margin-bottom:12px;min-height:19px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(1.07);color:#fff}
+  .btn[disabled]{opacity:.55;pointer-events:none}
+  .msg{margin-top:10px;font-size:13px;padding:8px 12px;border-radius:8px;display:none}
+  .msg.ok{display:block;background:var(--good-soft);color:var(--good)}
+  .msg.err{display:block;background:var(--bad-soft);color:var(--bad)}
+  ol.steps{margin:0;padding-left:20px}
+  ol.steps li{margin:6px 0}
+  textarea{position:fixed;left:-9999px;top:0}
+  a{color:var(--accent)}
+  @media (max-width:640px){.files{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="./icon/baohiem-192.png?v=1" alt="">
+  <div><h1>Mã nguồn Tái tục Bảo hiểm</h1><p>Sao chép Code.gs và Index rồi dán vào Google Apps Script</p></div>
+</div></header>
+<main><div class="wrap">
+  <div class="card">
+    <div class="ver"><div>Phiên bản mới nhất<br><b id="ver">…</b> <span class="chip" id="date"></span></div><a class="btn" href="./">Mở app</a></div>
+    <ul class="notes" id="notes"></ul>
+  </div>
+
+  <div class="files">
+    <div class="card file">
+      <h2>Code.gs</h2>
+      <p class="to">Dán đè vào file <b>Code.gs</b> trong Apps Script</p>
+      <div class="meta" id="m-code">Đang tải…</div>
+      <div class="row">
+        <button class="btn primary" type="button" data-copy="code" disabled>Sao chép Code.gs</button>
+        <a class="btn" href="./src/Code.gs" download="Code.gs">Tải về</a>
+      </div>
+      <div class="msg" id="r-code"></div>
+    </div>
+    <div class="card file">
+      <h2>Index</h2>
+      <p class="to">Dán đè vào file HTML tên <b>Index</b> trong Apps Script</p>
+      <div class="meta" id="m-index">Đang tải…</div>
+      <div class="row">
+        <button class="btn primary" type="button" data-copy="index" disabled>Sao chép Index</button>
+        <a class="btn" href="./src/Index.html" download="Index.html">Tải về</a>
+      </div>
+      <div class="msg" id="r-index"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:17px">Cách cập nhật</h2>
+    <ol class="steps">
+      <li>Mở Google Sheet → <b>Tiện ích mở rộng → Apps Script</b>.</li>
+      <li>Bấm <b>Sao chép Code.gs</b> ở trên → trong Apps Script mở <b>Code.gs</b> → <b>Ctrl+A</b> → <b>Ctrl+V</b>.</li>
+      <li>Bấm <b>Sao chép Index</b> → mở file <b>Index</b> → <b>Ctrl+A</b> → <b>Ctrl+V</b>.</li>
+      <li>Bấm <b>Lưu</b> (Ctrl+S) → <b>Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai</b>.</li>
+      <li>Mở lại app: cuối màn đăng nhập hiện đúng số phiên bản ở trên là xong.</li>
+    </ol>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:13px">Phải dán <b>cả hai file</b>: nếu lệch phiên bản, app sẽ báo "Code.gs và Index chưa cùng phiên bản". Hướng dẫn đầy đủ: <a href="https://github.com/nhatgiang2004/baohiem/blob/main/src/HUONG-DAN-CAI-DAT.md" target="_blank" rel="noopener">HUONG-DAN-CAI-DAT.md</a>.</p>
+  </div>
+</div></main>
+<textarea id="ta" aria-hidden="true" tabindex="-1"></textarea>
+<script>
+  const SRC = { code: "./src/Code.gs", index: "./src/Index.html" };
+  const PAT = { code: /const SERVER_VER = '(\d{4}\.\d{2}\.\d{2}-[a-z]+)'/, index: /APP_VER="(\d{4}\.\d{2}\.\d{2}-[a-z]+)"/ };
+  const text = {};
+  const $ = id => document.getElementById(id);
+  const bust = () => "?t=" + Date.now();
+
+  fetch("./version.json" + bust()).then(r => r.json()).then(v => {
+    $("ver").textContent = v.version || "?";
+    $("date").textContent = v.date || "";
+    $("notes").innerHTML = (v.notes || []).map(n => "<li>" + n.replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])) + "</li>").join("");
+    window.__ver = v.version;
+    check();
+  }).catch(() => { $("ver").textContent = "không đọc được version.json"; });
+
+  Object.keys(SRC).forEach(k => {
+    fetch(SRC[k] + bust()).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(t => {
+      text[k] = t;
+      const m = t.match(PAT[k]);
+      $("m-" + k).dataset.ver = m ? m[1] : "";
+      $("m-" + k).textContent = "Phiên bản " + (m ? m[1] : "?") + " · " + t.split("\n").length.toLocaleString("vi-VN") + " dòng · " + Math.round(t.length / 1024) + " KB";
+      document.querySelector('[data-copy="' + k + '"]').disabled = false;
+      check();
+    }).catch(e => { $("m-" + k).textContent = "Không tải được: " + e.message; });
+  });
+
+  function check() {
+    const v = window.__ver;
+    ["code", "index"].forEach(k => {
+      const fv = $("m-" + k).dataset.ver;
+      if (v && fv && fv !== v) $("m-" + k).innerHTML += ' <b style="color:#c0352b">(khác version.json ' + v + ')</b>';
+    });
+  }
+
+  async function copy(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) { const ta = $("ta"); ta.value = t; ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) {} ta.value = ""; return ok; }
+  }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const k = b.dataset.copy, r = $("r-" + k);
+    const ok = text[k] && await copy(text[k]);
+    r.className = "msg " + (ok ? "ok" : "err");
+    r.textContent = ok ? "Đã sao chép " + (k === "code" ? "Code.gs" : "Index") + ". Dán đè vào Apps Script (Ctrl+A → Ctrl+V)." : "Không sao chép được. Bấm Tải về rồi mở file, chọn hết và sao chép.";
+  });
+</script>
+</body>
+</html>

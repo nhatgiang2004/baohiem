@@ -1284,7 +1284,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
           <li>Bấm <b>Lưu</b> (Ctrl+S) → <b>Triển khai</b> → <b>Quản lý triển khai</b> → ✏️ → Phiên bản: <b>Phiên bản mới</b> → <b>Triển khai</b>.</li>
           <li>Tải lại trang app. Cuối màn đăng nhập hiện số phiên bản mới là xong.</li>
         </ol>
-        <p class="muted small" style="margin:12px 0 0">Không sao chép được? Mở <a id="updSrc" target="_blank" rel="noopener" class="phone">trang mã nguồn trên GitHub</a>, chọn file → nút <b>Copy raw file</b>.</p>
+        <p class="muted small" style="margin:12px 0 0">Không sao chép được? Mở <a id="updSrc" target="_blank" rel="noopener" class="phone">trang mã nguồn</a> để sao chép hoặc tải về.</p>
       </div>
     </div>
     <div class="sh-f">
@@ -2783,7 +2783,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-import]"))openI
 /* ---------- Cảnh báo phiên bản mới (Quản trị) ---------- */
 const SL2="/";
 const APP_HOME="https:"+SL2+SL2+"nhatgiang2004.github.io"+SL2+"baohiem"+SL2;
-const SRC_PAGE="https:"+SL2+SL2+"github.com"+SL2+"nhatgiang2004"+SL2+"baohiem"+SL2+"tree"+SL2+"main"+SL2+"src";
+const SRC_PAGE=APP_HOME+"ma-nguon.html";
 const VER_SKIP="bh_ver_skip";
 let VERINFO=null,SRC={};
 function verNewer(a,b){return String(a||"")>String(b||"")}
