@@ -1,0 +1,22 @@
+# Tái tục Bảo hiểm
+
+**Mở app:** https://nhatgiang2004.github.io/baohiem/
+
+| File | Vai trò |
+|---|---|
+| `index.html` | Trang mở app: màn chờ, rồi nhúng app Google Apps Script (biến `APP_URL`). Hỗ trợ cài lên điện thoại |
+| `manifest.json`, `sw.js`, `icon/` | Cài app lên màn hình chính (tên, biểu tượng) |
+| `version.json` | Số phiên bản mới nhất: app của Quản trị đọc để hiện "Có phiên bản mới" |
+| `src/Code.gs` | Dán vào file **Code.gs** trong Apps Script |
+| `src/Index.html` | Dán vào file HTML tên **Index** trong Apps Script |
+| `src/HUONG-DAN-CAI-DAT.md` | Cài đặt, triển khai, phân quyền, nhập DS tái tục, DANHMUC, phân giao |
+
+App chạy trong Google Apps Script (đọc/ghi Google Sheet), nên `src/` không tự chạy trên GitHub.
+
+## Cập nhật app
+Dán `src/Code.gs` và `src/Index.html` vào Apps Script → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai**. Link giữ nguyên nên `index.html` không cần sửa. Nếu tạo triển khai mới (link mới) thì sửa `APP_URL` trong `index.html`.
+
+## Đăng phiên bản mới
+Sửa `version.json` cùng lúc với `src/`. `SERVER_VER` (Code.gs) và `APP_VER` (Index.html) phải bằng `version`.
+
+Phiên bản hiện tại: **2026.12.07-e**
