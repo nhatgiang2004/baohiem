@@ -96,9 +96,28 @@ Mở **https://nhatgiang2004.github.io/baohiem/** trên điện thoại:
 
 Biểu tượng tên **Tái tục Bảo hiểm** (khiên trắng trên nền xanh ngọc), mở toàn màn hình như app.
 
-## Bố cục màu
+## Bộ màu giao diện
 
-**Cấu hình → Bố cục màu của app:** chọn 1 trong 9 bộ màu (Ngọc lam PTI, Xanh biển, Bưu điện, Lục bảo, Tím hoàng gia, Hồng san hô, Đỏ đô, Cam hoàng hôn, Than chì) hoặc **Tuỳ chỉnh** (màu nền menu + màu nhấn). Bấm là xem thử ngay; **Lưu cấu hình** để áp dụng cho mọi người (menu, màn đăng nhập, nút bấm, thanh trạng thái điện thoại). Có tự đổi theo chế độ tối của máy.
+7 bộ màu: **Xanh dương (mặc định)**, Xanh lá, Cam, Tím, Đỏ Bưu điện, Xanh ngọc, Than chì. Màu chủ đạo áp dụng toàn app: menu, nút bấm, khối chính, màn đăng nhập, thanh trạng thái điện thoại.
+- **Mỗi người tự chọn** ở menu tài khoản → **Bộ màu giao diện**. Áp dụng ngay, lưu trên thiết bị đó.
+- **Quản trị** vào **Cấu hình → Bộ màu giao diện**, chọn rồi bấm **Đặt làm mặc định cho cả đơn vị**: máy nào chưa tự chọn sẽ dùng màu này. Nút **Dùng mặc định đơn vị** bỏ lựa chọn riêng của thiết bị.
+
+## Màn đăng nhập và ảnh nền
+
+**Cấu hình → Nền màn hình đăng nhập (máy tính)**: dán link ảnh, mỗi dòng 1 link (tối đa 20). Chọn **Đổi ảnh nền**: mỗi tuần 1 ảnh (mặc định), mỗi ngày 1 ảnh, ngẫu nhiên mỗi lần mở, hoặc cố định ảnh đầu. Ô xem trước đánh dấu ảnh đang hiện tuần này.
+- Ảnh ngang, nên rộng từ 1920px. Link Google Drive phải chia sẻ "Bất kỳ ai có đường liên kết"; app tự đổi sang link ảnh.
+- Điện thoại không dùng ảnh nền (đăng nhập nhanh hơn), hiện dải màu theo bộ màu giao diện.
+- Để trống: máy tính dùng nền theo bộ màu.
+
+## Biểu tượng app theo logo
+
+Logo khai báo trong **Cấu hình** hiện ở menu, màn đăng nhập (ô tròn trên tiêu đề) và làm **biểu tượng app**: trang mở app (github.io) nhận logo, tự làm biểu tượng màn hình chính, biểu tượng tab và màn chờ. Máy đã cài trước đó: xoá biểu tượng cũ rồi cài lại để thấy logo mới. Khi mở thẳng link Google, biểu tượng tab chỉ đổi theo logo dạng link https (không áp dụng logo tải lên).
+
+## Thông báo phiên bản mới
+
+- **Mọi người**: sau mỗi lần cập nhật, lần mở đầu tiên hiện hộp **Có gì mới**. Xem lại: menu tài khoản → **Có gì mới**.
+- Nếu đang mở app mà Quản trị vừa triển khai bản mới, app hiện thanh **"Đã có phiên bản mới …"** với nút **Tải lại** (tự kiểm tra mỗi 20 phút và khi quay lại app).
+- **Quản trị** vẫn có cảnh báo "Có phiên bản mới" khi trên GitHub có bản mới hơn bản đang chạy, kèm nút tải mã nguồn.
 
 ## Phân giao khách hàng chưa có người theo dõi (Quản trị)
 

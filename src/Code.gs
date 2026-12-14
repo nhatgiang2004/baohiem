@@ -87,13 +87,19 @@ const ACC_MATCH_KEYS = ['maBuuCuc', 'diemBan', 'tenDS'];
 function doGet() {
   let title = 'Tái tục Bảo hiểm';
   try { title = getPublicConfig().tenDonVi || title; } catch (e) {}
-  return HtmlService.createHtmlOutputFromFile('Index')
+  const out = HtmlService.createHtmlOutputFromFile('Index')
     .setTitle(title)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     // Cho phép nhúng app vào trang khác (iframe), ví dụ trang baohiem.html có icon màn hình chính.
     // Không có dòng này Google sẽ chặn: "script.google.com đã từ chối kết nối".
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  // Biểu tượng tab trình duyệt theo logo khai báo (Google chỉ nhận link ảnh https, không nhận ảnh tải lên)
+  try { const lg = getPublicConfig().logo || ''; if (/^https:\/\//.test(lg)) out.setFaviconUrl(lg); } catch (e) {}
+  return out;
 }
+
+/** Ai cũng gọi được (không cần đăng nhập): phiên bản mã đang triển khai, để trang đang mở biết đã có bản mới. */
+function phienBan() { return { ver: SERVER_VER }; }
 
 /** Chạy 1 lần trong trình soạn: tạo tab TAIKHOAN, tài khoản admin, cột phụ trách. */
 function khoiTao() {
@@ -1274,15 +1280,15 @@ function clearResetRequest(token, username) {
 /* ======================= Cấu hình đơn vị ======================= */
 
 // Phiên bản mã nguồn: phải trùng APP_VER trong Index (cảnh báo khi chỉ dán 1 trong 2 file)
-const SERVER_VER = '2026.12.07-e';
+const SERVER_VER = '2026.12.14-a';
 // Nơi đăng phiên bản mới (GitHub Pages) và mã nguồn để cập nhật
 const UPDATE_URL = 'https://nhatgiang2004.github.io/baohiem/version.json';
 const SOURCE_URL = 'https://raw.githubusercontent.com/nhatgiang2004/baohiem/main/src/';
 
-const CFG_KEYS = ['tenDonVi', 'tenNgan', 'khauHieu', 'diaChi', 'hotline', 'email', 'maSoThue', 'website', 'mauChuDao', 'zaloAdmin', 'zaloTen', 'zaloNhom'];
+const CFG_KEYS = ['tenDonVi', 'tenNgan', 'khauHieu', 'diaChi', 'hotline', 'email', 'maSoThue', 'website', 'mauChuDao', 'zaloAdmin', 'zaloTen', 'zaloNhom', 'nenDangNhap', 'nenCheDo'];
 const CFG_LABELS = {
   tenDonVi: 'Tên đơn vị', tenNgan: 'Tên viết tắt', khauHieu: 'Khẩu hiệu / mô tả', diaChi: 'Địa chỉ',
-  hotline: 'Hotline', email: 'Email', maSoThue: 'Mã số thuế', website: 'Website', mauChuDao: 'Màu chủ đạo', zaloAdmin: 'Zalo admin tiếp nhận hỗ trợ', zaloTen: 'Tên người tiếp nhận', zaloNhom: 'Link nhóm Zalo hỗ trợ', logo: 'Logo (ảnh mã hoá)'
+  hotline: 'Hotline', email: 'Email', maSoThue: 'Mã số thuế', website: 'Website', mauChuDao: 'Bộ màu giao diện mặc định', zaloAdmin: 'Zalo admin tiếp nhận hỗ trợ', zaloTen: 'Tên người tiếp nhận', zaloNhom: 'Link nhóm Zalo hỗ trợ', nenDangNhap: 'Ảnh nền đăng nhập (mỗi dòng 1 link)', nenCheDo: 'Đổi ảnh nền (tuan/ngay/codinh/ngaunhien)', logo: 'Logo (ảnh mã hoá)'
 };
 const LOGO_CHUNK = 45000;   // mỗi ô Sheet chứa tối đa 50.000 ký tự
 
@@ -1351,6 +1357,12 @@ function saveConfig(token, cfg) {
   if (cfg.zaloNhom && !/^https:\/\/zalo\.me\/g\/[\w-]{4,}$/.test(cfg.zaloNhom.replace(/\/$/, ''))) throw new Error('Link nhóm Zalo phải có dạng https://zalo.me/g/xxxxxx (lấy trong Zalo: nhóm → Tuỳ chọn → Link tham gia nhóm).');
   cfg.zaloNhom = cfg.zaloNhom.replace(/\/$/, '');
   if (cfg.zaloAdmin && !/^0\d{9,10}$/.test(cfg.zaloAdmin)) throw new Error('Số Zalo admin phải là số điện thoại 10–11 chữ số (VD: 0912345678).');
+  // Ảnh nền màn đăng nhập (máy tính): mỗi dòng 1 link https, tối đa 20 ảnh
+  const bg = String(cfg.nenDangNhap || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (bg.length > 20) throw new Error('Ảnh nền đăng nhập: tối đa 20 link.');
+  bg.forEach((u, i) => { if (!/^https:\/\/[^\s"'<>()]{4,1500}$/.test(u)) throw new Error('Ảnh nền dòng ' + (i + 1) + ' phải là một link bắt đầu bằng https://'); });
+  cfg.nenDangNhap = bg.join('\n');
+  cfg.nenCheDo = ['tuan', 'ngay', 'codinh', 'ngaunhien'].indexOf(cfg.nenCheDo) >= 0 ? cfg.nenCheDo : 'tuan';
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const sh = cfgSheet_();

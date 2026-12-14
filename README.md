@@ -22,4 +22,4 @@ Dán `src/Code.gs` và `src/Index.html` vào Apps Script → **Triển khai → 
 ## Đăng phiên bản mới
 Sửa `version.json` cùng lúc với `src/`. `SERVER_VER` (Code.gs) và `APP_VER` (Index.html) phải bằng `version`.
 
-Phiên bản hiện tại: **2026.12.07-e**
+Phiên bản hiện tại: **2026.12.14-a**

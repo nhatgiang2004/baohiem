@@ -1,9 +1,11 @@
 {
-  "version": "2026.12.07-e",
-  "date": "07/12/2026",
+  "version": "2026.12.14-a",
+  "date": "14/12/2026",
   "notes": [
-    "Chuyển sang kho mới github.com/nhatgiang2004/baohiem: trang mở app https://nhatgiang2004.github.io/baohiem/",
-    "Kiểm tra phiên bản mới và tải mã nguồn từ kho mới",
-    "Phân giao hiện đầy đủ thông tin khách hàng, gom theo địa bàn (2026.12.07-d)"
+    "Màn đăng nhập mới: khung thẻ hiện đại; máy tính có ảnh nền toàn màn hình (dán link trong Cấu hình, tự đổi mỗi tuần)",
+    "Bộ màu giao diện 7 mẫu áp dụng toàn app; mỗi thiết bị tự chọn, Quản trị đặt mặc định cho đơn vị",
+    "Điện thoại: dock nổi, chữ đậm, biểu tượng có màu; các mục còn lại trong nút Thêm",
+    "Biểu tượng app, tab và màn chờ lấy theo logo đơn vị",
+    "Hộp Có gì mới sau mỗi lần cập nhật; thanh báo Tải lại khi Quản trị vừa triển khai bản mới"
   ]
 }

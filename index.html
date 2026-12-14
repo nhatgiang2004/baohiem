@@ -42,8 +42,8 @@
 <body>
   <!-- Màn hình chờ trong lúc trang đăng nhập đang tải (tự ẩn) -->
   <div id="splash">
-    <img src="./icon/baohiem-180.png?v=1" alt="">
-    <div class="t">Tái tục Bảo hiểm</div>
+    <img id="splashLogo" src="./icon/baohiem-180.png?v=1" alt="">
+    <div class="t" id="splashName">Tái tục Bảo hiểm</div>
     <div class="s" id="msg">Đang mở hệ thống…</div>
     <div class="spin"></div>
     <a id="direct" href="#">Mở trực tiếp</a>
@@ -77,6 +77,13 @@
       appWin = e.source;
       if (d.bh === "hello") tell(env());
       if (d.bh === "theme" && /^#[0-9a-f]{6}$/i.test(d.color || "")) document.getElementById("themeColor").setAttribute("content", d.color);
+      if (d.bh === "brand") {
+        const b = { logo: String(d.logo || "").slice(0, 400000), name: String(d.name || "").slice(0, 120), short: String(d.short || "").slice(0, 60), color: String(d.color || "") };
+        if (b.logo && !/^(data:image\/(png|jpeg|webp|svg\+xml);base64,|https:\/\/)/.test(b.logo)) b.logo = "";
+        try { localStorage.setItem(BRAND_KEY, JSON.stringify(b)); } catch (x) {}
+        applyBrand(b);
+      }
+      if (d.bh === "reload") { location.reload(); return; }
       if (d.bh === "install") {
         if (!deferredPrompt) { tell({ bh: "prompt-result", ok: false, reason: "noprompt" }); return; }
         deferredPrompt.prompt();
@@ -87,6 +94,57 @@
       }
     });
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function () {});
+
+    /* ===== Biểu tượng app theo logo đơn vị: app gửi logo + tên sang, lưu lại để lần sau hiện ngay ===== */
+    const BRAND_KEY = "bh_brand";
+    function setLink(rel, href, sizes) {
+      let el = document.querySelector('link[rel="' + rel + '"]' + (sizes ? '[sizes="' + sizes + '"]' : ""));
+      if (!el) { el = document.createElement("link"); el.rel = rel; if (sizes) el.setAttribute("sizes", sizes); document.head.appendChild(el); }
+      el.href = href;
+    }
+    function iconFrom(src, size) {
+      return new Promise(function (res) {
+        const im = new Image();
+        if (!/^data:/.test(src)) im.crossOrigin = "anonymous";
+        im.onload = function () {
+          try {
+            const c = document.createElement("canvas"); c.width = c.height = size;
+            const x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, size, size);
+            const box = size * 0.76, r = Math.min(box / im.naturalWidth, box / im.naturalHeight);
+            const w = im.naturalWidth * r, h = im.naturalHeight * r;
+            x.drawImage(im, (size - w) / 2, (size - h) / 2, w, h);
+            res(c.toDataURL("image/png"));
+          } catch (e) { res(null); }      /* ảnh ở trang khác không cho vẽ lại: dùng thẳng link */
+        };
+        im.onerror = function () { res(null); };
+        im.src = src;
+      });
+    }
+    let brandSig = "";
+    async function applyBrand(b) {
+      if (!b) return;
+      const name = b.name || "Tái tục Bảo hiểm", short = (b.short || name).slice(0, 30);
+      document.title = name;
+      document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", short);
+      document.getElementById("splashName").textContent = name;
+      document.getElementById("app").title = name;
+      if (/^#[0-9a-f]{6}$/i.test(b.color || "")) document.getElementById("themeColor").setAttribute("content", b.color);
+      const sig = (b.logo || "").length + "|" + (b.logo || "").slice(-40) + "|" + name;
+      if (!b.logo || sig === brandSig) return;
+      brandSig = sig;
+      const abs = new URL(b.logo, location.href).href;
+      const i180 = await iconFrom(b.logo, 180), i192 = await iconFrom(b.logo, 192), i512 = await iconFrom(b.logo, 512);
+      setLink("apple-touch-icon", i180 || abs, "180x180");
+      setLink("icon", i192 || abs, "192x192");
+      setLink("icon", i512 || abs, "512x512");
+      document.getElementById("splashLogo").src = i180 || abs;
+      const base = new URL("./", location.href).href;
+      const man = { id: base, name: name, short_name: short, start_url: base, scope: base, display: "standalone", orientation: "portrait", lang: "vi",
+        background_color: "#0c1f38", theme_color: b.color || "#0c1f38",
+        icons: [{ src: i192 || abs, sizes: "192x192", type: "image/png", purpose: "any" }, { src: i512 || abs, sizes: "512x512", type: "image/png", purpose: "any" }, { src: i512 || abs, sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+      setLink("manifest", URL.createObjectURL(new Blob([JSON.stringify(man)], { type: "application/manifest+json" })));
+    }
+    try { applyBrand(JSON.parse(localStorage.getItem(BRAND_KEY) || "null")); } catch (e) {}
 
     const splash = document.getElementById("splash");
     const msg = document.getElementById("msg");
