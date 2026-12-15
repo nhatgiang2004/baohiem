@@ -2,6 +2,8 @@
 
 **Mở app:** https://nhatgiang2004.github.io/baohiem/
 
+> ⚠️ **Không thay `index.html` ở thư mục gốc bằng mã nguồn.** `index.html` gốc là trang mở app (GitHub Pages dùng làm trang chủ). Mã nguồn để dán vào Apps Script luôn nằm trong **`src/`** (`src/Index.html`, `src/Code.gs`), được cập nhật mỗi lần sửa app.
+
 **Lấy mã nguồn để dán vào Apps Script:** https://nhatgiang2004.github.io/baohiem/ma-nguon.html
 
 | File | Vai trò |
