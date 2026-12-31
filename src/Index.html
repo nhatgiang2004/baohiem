@@ -482,7 +482,7 @@ dialog.modal{border-radius:16px;width:min(440px,calc(100% - 32px));box-shadow:0 
 .nav .nav-more,.msheet{display:none}
 
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media (prefers-reduced-motion:reduce){.spinner,.skel{animation-duration:2s}dialog.sheet[open],.msheet-bg,.msheet-card{animation:none}}
 @media (max-width:1180px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.ystats{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
 .is-mobile .auth{grid-template-columns:1fr}.is-mobile .auth-art{display:none !important}.is-mobile .auth-form{padding:32px 20px;place-items:start center;min-height:100%}
 @media (max-width:900px){.auth{grid-template-columns:1fr}.auth-art{display:none !important}.auth-form{padding:32px 20px;place-items:start center;min-height:100%}.org-top{padding-bottom:6px}}
@@ -753,7 +753,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 /* ===== Hiệu ứng phóng to khi rê chuột (máy tính) / nhấn (điện thoại) ===== */
 :root{--zoom-ease:cubic-bezier(.34,1.56,.64,1)}
 .nav button,.nav button>svg.i,.btn,.btn-login,.sbtn,.userbtn,.menu button,.menu button>svg.i,.kpi,.band,.mtile,.ystat,.nitem,.req,.todo-item,.feat,.feat .ic,
-.thm2,.msheet-grid button,.msheet-grid button .ic,.icon-btn,.as-det,.x,.fab,.logo,.av,.pill,.seg button,.chips button,.as-r,.imp-cta,.inst-card,.lg-tile,.eye,.linkbtn,.phone,.bankcard,.prod{
+.thm2,.bcard,#v-dash .card,.rgroup .card,.ycard,.msheet-grid button,.msheet-grid button .ic,.icon-btn,.as-det,.x,.fab,.logo,.av,.pill,.seg button,.chips button,.as-r,.imp-cta,.inst-card,.lg-tile,.eye,.linkbtn,.phone,.bankcard,.prod{
   transition:transform .22s var(--zoom-ease),box-shadow .22s ease,background-color .18s ease,color .18s ease,filter .18s ease}
 @media (hover:hover) and (pointer:fine){
   /* menu trái: mục phóng nhẹ, biểu tượng nảy to hơn */
@@ -769,8 +769,11 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
   .fab:hover{transform:scale(1.08) rotate(90deg)}
   .linkbtn:hover,.phone:hover{transform:scale(1.05)}
   /* thẻ, ô số liệu */
-  .kpi:hover,.mtile:hover,.ystat:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 34px rgba(15,27,45,.2)}
-  .band:hover,.bankcard:hover,.imp-cta:hover,.inst-card:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 14px 30px rgba(15,27,45,.16)}
+  .kpi:hover,.mtile:hover,.ystat:hover{transform:translateY(-6px) scale(1.05);box-shadow:0 20px 40px rgba(15,27,45,.24);z-index:2}
+  .bcard:hover{transform:translateY(-6px) scale(1.025);box-shadow:0 20px 40px rgba(15,27,45,.2);z-index:2}
+  .bcard:hover .band{filter:brightness(1.06)}
+  #v-dash .card:not(.kpi):not(.bcard):hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(15,27,45,.14)}
+  .bankcard:hover,.imp-cta:hover,.inst-card:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 14px 30px rgba(15,27,45,.16)}
   .nitem:hover,.req:hover,.todo-item:hover{transform:scale(1.015)}
   .feat:hover{transform:translateX(6px) scale(1.02)}
   .feat:hover .ic{transform:scale(1.15) rotate(-6deg)}
@@ -786,11 +789,9 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 /* điện thoại: nhấn vào thì thu nhỏ rồi bật lại */
 @media (hover:none){
   .nav button:active>svg.i,.msheet-grid button:active .ic{transform:scale(.86)}
-  .btn:active,.btn-login:active,.kpi:active,.band:active,.mtile:active,.thm2:active,.msheet-grid button:active,.fab:active,.icon-btn:active{transform:scale(.96)}
+  .btn:active,.btn-login:active,.kpi:active,.bcard:active,.mtile:active,.thm2:active,.msheet-grid button:active,.fab:active,.icon-btn:active{transform:scale(.96)}
 }
-@media (prefers-reduced-motion:reduce){
-  .nav button:hover,.nav button:hover>svg.i,.btn:hover,.kpi:hover,.band:hover,.thm2:hover,.feat:hover,.fab:hover{transform:none !important}
-}
+
 </style>
 </head>
 <body>
@@ -849,7 +850,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 <!-- ============ SPLASH ============ -->
 <div id="splash" class="splash"><div style="text-align:center;max-width:420px;padding:0 20px">
   <div class="spinner"></div><div id="splashText">Đang tải…</div>
-  <div class="small muted" style="margin-top:6px;opacity:.7">Phiên bản <span class="appver">2026.12.31-a</span> · <span id="splashSec">0</span>s</div>
+  <div class="small muted" style="margin-top:6px;opacity:.7">Phiên bản <span class="appver">2026.12.31-b</span> · <span id="splashSec">0</span>s</div>
   <div class="alert err" id="splashErr" hidden style="margin-top:16px;text-align:left;word-break:break-word"></div>
   <div id="splashAct" hidden style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
     <button class="btn" type="button" id="splashReload">Tải lại trang</button>
@@ -923,7 +924,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
       <button class="btn-login" type="submit" id="lgBtn"><span>Đăng nhập</span><svg class="i"><use href="#i-arrow"/></svg></button>
       <p class="lg-forgot"><button type="button" class="linkbtn" id="btnForgot">Quên mật khẩu?</button> <span id="forgotHint">Gửi yêu cầu hỗ trợ qua Zalo cho quản trị viên.</span></p>
       <div class="auth-foot" id="authFoot"></div>
-      <div class="small muted" style="text-align:center;opacity:.6">Phiên bản <span class="appver">2026.12.31-a</span></div>
+      <div class="small muted" style="text-align:center;opacity:.6">Phiên bản <span class="appver">2026.12.31-b</span></div>
     </form>
 
     <!-- forced password change -->
@@ -1729,7 +1730,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 (function(){
 "use strict";
 try{
-const APP_VER="2026.12.31-a";   /* phải trùng SERVER_VER trong Code.gs */
+const APP_VER="2026.12.31-b";   /* phải trùng SERVER_VER trong Code.gs */
 const STATUSES=["Đã mua","Đã liên hệ","Chưa liên hệ","Đã nộp","Chưa nộp"];
 const STATUS_T={"Đã mua":"t-good","Đã nộp":"t-good","Đã liên hệ":"t-info","Chưa liên hệ":"t-warn","Chưa nộp":"t-bad"};
 const STATUS_C={"Đã mua":"var(--good)","Đã nộp":"color-mix(in srgb,var(--good) 55%,var(--surface))","Đã liên hệ":"var(--info)","Chưa liên hệ":"var(--warn)","Chưa nộp":"var(--bad)"};
@@ -2361,7 +2362,8 @@ function renderBgPrev(){
 
 /* ---------- Thông báo phiên bản mới (mọi người) ---------- */
 const APP_NOTES=[
-  "Hiệu ứng phóng to khi rê chuột vào biểu tượng, menu, nút bấm và thẻ (máy tính); nhấn có hiệu ứng nảy trên điện thoại",
+  "Các khối (thẻ số liệu, thẻ khách hàng, khung Tổng quan) nổi lên và phóng to khi rê chuột; hiệu ứng chạy cả khi Windows tắt hiệu ứng hoạt hình",
+  "Hiệu ứng phóng to khi rê chuột vào biểu tượng, menu, nút bấm; điện thoại có hiệu ứng nảy khi nhấn",
   "Bản 2026.12.14: màn đăng nhập mới, ảnh nền đổi theo tuần, bộ màu giao diện 7 mẫu, biểu tượng theo logo, dock điện thoại"
 ];
 function whatsNew(force){

@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.31-a",
+  "version": "2026.12.31-b",
   "date": "31/12/2026",
   "notes": [
-    "Hiệu ứng phóng to khi rê chuột vào biểu tượng, menu, nút bấm, thẻ số liệu (máy tính)",
-    "Điện thoại: nhấn vào nút / biểu tượng có hiệu ứng nảy",
-    "Màn đăng nhập mới, ảnh nền theo tuần, bộ màu 7 mẫu, biểu tượng theo logo (2026.12.14-a)"
+    "Các khối (thẻ số liệu, thẻ khách hàng, khung Tổng quan) nổi lên và phóng to khi rê chuột",
+    "Hiệu ứng chạy cả khi Windows tắt 'Hiệu ứng hoạt hình'",
+    "Hiệu ứng phóng to biểu tượng, menu, nút bấm (2026.12.31-a)"
   ]
 }
