@@ -5,12 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-/* File này là MÃ NGUỒN để dán vào Apps Script, không chạy trên GitHub Pages:
-   nằm trong thư mục src/ thì chuyển sang trang mở app; nằm chỗ khác thì báo rõ thay vì trang trắng */
+/* File này là MÃ NGUỒN để dán vào Apps Script. Nếu lỡ mở trên GitHub Pages (kể cả khi bị dán đè vào
+   index.html gốc), tự chuyển sang trang mở app app.html thay vì báo lỗi */
 (function(){try{if(/github\.io$/i.test(location.hostname)){
-  if(/\/src\/[^\/]*$/i.test(location.pathname)){location.replace("../");return}
   window.__bhSrcOnPages=1;
-  document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font:15px system-ui;max-width:560px;margin:12vh auto;padding:24px;line-height:1.5"><h2>Đây là mã nguồn Index của app</h2><p>File này cần dán vào Google Apps Script (file Index) rồi Triển khai, không chạy trực tiếp trên GitHub Pages.</p><p>Trang mở app phải là file index.html dạng khung (iframe) có APP_URL, và mã nguồn để trong thư mục src/.</p></div>'});
+  location.replace(/\/src\/[^\/]*$/i.test(location.pathname)?"../app.html":"./app.html");
 }}catch(e){}})();
 (function(){try{var ua=navigator.userAgent||"",sw=Math.min(screen.width||9999,screen.height||9999),touch=(navigator.maxTouchPoints||0)>0;
 if(/Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|Zalo|FBAN|FBAV/i.test(ua)||(touch&&sw<=600)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua)))document.documentElement.classList.add("is-mobile")}catch(e){}})();
@@ -850,7 +849,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 <!-- ============ SPLASH ============ -->
 <div id="splash" class="splash"><div style="text-align:center;max-width:420px;padding:0 20px">
   <div class="spinner"></div><div id="splashText">Đang tải…</div>
-  <div class="small muted" style="margin-top:6px;opacity:.7">Phiên bản <span class="appver">2026.12.31-b</span> · <span id="splashSec">0</span>s</div>
+  <div class="small muted" style="margin-top:6px;opacity:.7">Phiên bản <span class="appver">2027.01.01-a</span> · <span id="splashSec">0</span>s</div>
   <div class="alert err" id="splashErr" hidden style="margin-top:16px;text-align:left;word-break:break-word"></div>
   <div id="splashAct" hidden style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
     <button class="btn" type="button" id="splashReload">Tải lại trang</button>
@@ -924,7 +923,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
       <button class="btn-login" type="submit" id="lgBtn"><span>Đăng nhập</span><svg class="i"><use href="#i-arrow"/></svg></button>
       <p class="lg-forgot"><button type="button" class="linkbtn" id="btnForgot">Quên mật khẩu?</button> <span id="forgotHint">Gửi yêu cầu hỗ trợ qua Zalo cho quản trị viên.</span></p>
       <div class="auth-foot" id="authFoot"></div>
-      <div class="small muted" style="text-align:center;opacity:.6">Phiên bản <span class="appver">2026.12.31-b</span></div>
+      <div class="small muted" style="text-align:center;opacity:.6">Phiên bản <span class="appver">2027.01.01-a</span></div>
     </form>
 
     <!-- forced password change -->
@@ -1730,7 +1729,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 (function(){
 "use strict";
 try{
-const APP_VER="2026.12.31-b";   /* phải trùng SERVER_VER trong Code.gs */
+const APP_VER="2027.01.01-a";   /* phải trùng SERVER_VER trong Code.gs */
 const STATUSES=["Đã mua","Đã liên hệ","Chưa liên hệ","Đã nộp","Chưa nộp"];
 const STATUS_T={"Đã mua":"t-good","Đã nộp":"t-good","Đã liên hệ":"t-info","Chưa liên hệ":"t-warn","Chưa nộp":"t-bad"};
 const STATUS_C={"Đã mua":"var(--good)","Đã nộp":"color-mix(in srgb,var(--good) 55%,var(--surface))","Đã liên hệ":"var(--info)","Chưa liên hệ":"var(--warn)","Chưa nộp":"var(--bad)"};
@@ -2362,8 +2361,8 @@ function renderBgPrev(){
 
 /* ---------- Thông báo phiên bản mới (mọi người) ---------- */
 const APP_NOTES=[
-  "Các khối (thẻ số liệu, thẻ khách hàng, khung Tổng quan) nổi lên và phóng to khi rê chuột; hiệu ứng chạy cả khi Windows tắt hiệu ứng hoạt hình",
-  "Hiệu ứng phóng to khi rê chuột vào biểu tượng, menu, nút bấm; điện thoại có hiệu ứng nảy khi nhấn",
+  "Sửa lỗi mở app hiện dòng “Đây là mã nguồn Index…”: trang mở app nay tự chuyển đúng chỗ",
+  "Các khối nổi lên và phóng to khi rê chuột; hiệu ứng chạy cả khi Windows tắt hiệu ứng hoạt hình (2026.12.31)",
   "Bản 2026.12.14: màn đăng nhập mới, ảnh nền đổi theo tuần, bộ màu giao diện 7 mẫu, biểu tượng theo logo, dock điện thoại"
 ];
 function whatsNew(force){

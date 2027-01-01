@@ -8,7 +8,7 @@
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Trang mở app: màn chờ, rồi nhúng app Google Apps Script (biến `APP_URL`). Hỗ trợ cài lên điện thoại |
+| `index.html`, `app.html` | Trang mở app (app.html là bản dự phòng, giống hệt): màn chờ, rồi nhúng app Google Apps Script (biến `APP_URL`). Hỗ trợ cài lên điện thoại |
 | `manifest.json`, `sw.js`, `icon/` | Cài app lên màn hình chính (tên, biểu tượng) |
 | `version.json` | Số phiên bản mới nhất: app của Quản trị đọc để hiện "Có phiên bản mới" |
 | `ma-nguon.html` | Trang sao chép Code.gs / Index bản mới nhất (kèm có gì mới) |
@@ -24,4 +24,4 @@ Dán `src/Code.gs` và `src/Index.html` vào Apps Script → **Triển khai → 
 ## Đăng phiên bản mới
 Sửa `version.json` cùng lúc với `src/`. `SERVER_VER` (Code.gs) và `APP_VER` (Index.html) phải bằng `version`.
 
-Phiên bản hiện tại: **2026.12.31-b**
+Phiên bản hiện tại: **2027.01.01-a**

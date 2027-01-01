@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Tái tục Bảo hiểm</title>
+  <meta name="theme-color" content="#0c1f38" id="themeColor">
+
+  <!-- iPhone / iPad: hiện icon khi "Thêm vào Màn hình chính" -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tái tục Bảo hiểm">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon/baohiem-180.png?v=1">
+
+  <!-- Android / trình duyệt -->
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon/baohiem-192.png?v=1">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon/baohiem-512.png?v=1">
+  <link rel="manifest" href="./manifest.json?v=10">
+
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #06172d; }
+    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f3f6f8; }
+    #splash {
+      position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #06172d 0%, #0b4a87 55%, #0877be 100%);
+      color: #fff; font-family: Arial, Helvetica, sans-serif; text-align: center; padding: 24px;
+      transition: opacity .35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 35px rgba(0,0,0,.28); }
+    #splash .t { margin-top: 18px; font-size: 20px; font-weight: 700; }
+    #splash .s { margin-top: 6px; font-size: 14px; opacity: .85; }
+    #splash .spin { width: 32px; height: 32px; margin-top: 22px; border: 4px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+    #splash a { display: none; margin-top: 22px; background: #fff; color: #0b4a87; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 12px; }
+    #splash.slow a { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Màn hình chờ trong lúc trang đăng nhập đang tải (tự ẩn) -->
+  <div id="splash">
+    <img id="splashLogo" src="./icon/baohiem-180.png?v=1" alt="">
+    <div class="t" id="splashName">Tái tục Bảo hiểm</div>
+    <div class="s" id="msg">Đang mở hệ thống…</div>
+    <div class="spin"></div>
+    <a id="direct" href="#">Mở trực tiếp</a>
+  </div>
+  <iframe id="app" title="Tái tục Bảo hiểm" allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
+
+  <script>
+    /*
+    ==========================================================
+    CHỈ THAY ĐOẠN NÀY KHI GOOGLE APPS SCRIPT ĐỔI LINK
+    ==========================================================
+    */
+    const APP_URL =
+      "https://script.google.com/macros/s/AKfycbzStSUXIVTT8d5Fizrl-NX1jKRX_Nlr_nn9iJdMhzQ8gCOuuxmQWBY_J2GDLsJ6Rgmu/exec";
+
+    /* ===== KHÔNG CẦN SỬA PHẦN BÊN DƯỚI ===== */
+    /* ===== Cầu nối với app (trong khung): cài app lên màn hình chính, màu thanh trạng thái ===== */
+    let deferredPrompt = null, appWin = null;
+    const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const ua = navigator.userAgent || "";
+    function env() {
+      return { bh: "env", standalone: isStandalone(), canPrompt: !!deferredPrompt,
+        ios: /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)), android: /Android/i.test(ua) };
+    }
+    function tell(msg) { try { if (appWin) appWin.postMessage(msg, "*"); } catch (e) {} }
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; tell(env()); });
+    window.addEventListener("appinstalled", function () { deferredPrompt = null; tell({ bh: "installed" }); });
+    window.addEventListener("message", async function (e) {
+      const d = e.data; if (!d || typeof d !== "object" || !d.bh) return;
+      if (!/(^|\.)(googleusercontent\.com|google\.com)$/.test(new URL(e.origin).hostname)) return;
+      appWin = e.source;
+      if (d.bh === "hello") tell(env());
+      if (d.bh === "theme" && /^#[0-9a-f]{6}$/i.test(d.color || "")) document.getElementById("themeColor").setAttribute("content", d.color);
+      if (d.bh === "brand") {
+        const b = { logo: String(d.logo || "").slice(0, 400000), name: String(d.name || "").slice(0, 120), short: String(d.short || "").slice(0, 60), color: String(d.color || "") };
+        if (b.logo && !/^(data:image\/(png|jpeg|webp|svg\+xml);base64,|https:\/\/)/.test(b.logo)) b.logo = "";
+        try { localStorage.setItem(BRAND_KEY, JSON.stringify(b)); } catch (x) {}
+        applyBrand(b);
+      }
+      if (d.bh === "reload") { location.reload(); return; }
+      if (d.bh === "install") {
+        if (!deferredPrompt) { tell({ bh: "prompt-result", ok: false, reason: "noprompt" }); return; }
+        deferredPrompt.prompt();
+        const r = await deferredPrompt.userChoice.catch(function () { return {}; });
+        deferredPrompt = null;
+        tell({ bh: "prompt-result", ok: r && r.outcome === "accepted" });
+        tell(env());
+      }
+    });
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function () {});
+
+    /* ===== Biểu tượng app theo logo đơn vị: app gửi logo + tên sang, lưu lại để lần sau hiện ngay ===== */
+    const BRAND_KEY = "bh_brand";
+    function setLink(rel, href, sizes) {
+      let el = document.querySelector('link[rel="' + rel + '"]' + (sizes ? '[sizes="' + sizes + '"]' : ""));
+      if (!el) { el = document.createElement("link"); el.rel = rel; if (sizes) el.setAttribute("sizes", sizes); document.head.appendChild(el); }
+      el.href = href;
+    }
+    function iconFrom(src, size) {
+      return new Promise(function (res) {
+        const im = new Image();
+        if (!/^data:/.test(src)) im.crossOrigin = "anonymous";
+        im.onload = function () {
+          try {
+            const c = document.createElement("canvas"); c.width = c.height = size;
+            const x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, size, size);
+            const box = size * 0.76, r = Math.min(box / im.naturalWidth, box / im.naturalHeight);
+            const w = im.naturalWidth * r, h = im.naturalHeight * r;
+            x.drawImage(im, (size - w) / 2, (size - h) / 2, w, h);
+            res(c.toDataURL("image/png"));
+          } catch (e) { res(null); }      /* ảnh ở trang khác không cho vẽ lại: dùng thẳng link */
+        };
+        im.onerror = function () { res(null); };
+        im.src = src;
+      });
+    }
+    let brandSig = "";
+    async function applyBrand(b) {
+      if (!b) return;
+      const name = b.name || "Tái tục Bảo hiểm", short = (b.short || name).slice(0, 30);
+      document.title = name;
+      document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", short);
+      document.getElementById("splashName").textContent = name;
+      document.getElementById("app").title = name;
+      if (/^#[0-9a-f]{6}$/i.test(b.color || "")) document.getElementById("themeColor").setAttribute("content", b.color);
+      const sig = (b.logo || "").length + "|" + (b.logo || "").slice(-40) + "|" + name;
+      if (!b.logo || sig === brandSig) return;
+      brandSig = sig;
+      const abs = new URL(b.logo, location.href).href;
+      const i180 = await iconFrom(b.logo, 180), i192 = await iconFrom(b.logo, 192), i512 = await iconFrom(b.logo, 512);
+      setLink("apple-touch-icon", i180 || abs, "180x180");
+      setLink("icon", i192 || abs, "192x192");
+      setLink("icon", i512 || abs, "512x512");
+      document.getElementById("splashLogo").src = i180 || abs;
+      const base = new URL("./", location.href).href;
+      const man = { id: base, name: name, short_name: short, start_url: base, scope: base, display: "standalone", orientation: "portrait", lang: "vi",
+        background_color: "#0c1f38", theme_color: b.color || "#0c1f38",
+        icons: [{ src: i192 || abs, sizes: "192x192", type: "image/png", purpose: "any" }, { src: i512 || abs, sizes: "512x512", type: "image/png", purpose: "any" }, { src: i512 || abs, sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+      setLink("manifest", URL.createObjectURL(new Blob([JSON.stringify(man)], { type: "application/manifest+json" })));
+    }
+    try { applyBrand(JSON.parse(localStorage.getItem(BRAND_KEY) || "null")); } catch (e) {}
+
+    const splash = document.getElementById("splash");
+    const msg = document.getElementById("msg");
+    const frame = document.getElementById("app");
+    const direct = document.getElementById("direct");
+
+    const ok = typeof APP_URL === "string" && APP_URL.startsWith("https://script.google.com/macros/s/") && APP_URL.includes("/exec");
+    if (!ok) {
+      msg.textContent = "Link hệ thống chưa đúng. Vui lòng kiểm tra APP_URL.";
+      document.querySelector("#splash .spin").style.display = "none";
+    } else {
+      const url = APP_URL + (APP_URL.includes("?") ? "&" : "?") + "_v=" + Date.now();
+      direct.href = url;
+      /* Trang đăng nhập hiện ngay trong khung, địa chỉ vẫn là trang này nên icon trên màn hình chính giữ nguyên */
+      frame.addEventListener("load", function () { setTimeout(function () { splash.classList.add("hide"); }, 400); });
+      frame.src = url;
+      /* Mạng chậm hoặc trình duyệt chặn khung: hiện nút mở trực tiếp */
+      setTimeout(function () {
+        if (!splash.classList.contains("hide")) { splash.classList.add("slow"); msg.textContent = "Mạng chậm? Bấm để mở trực tiếp."; }
+      }, 12000);
+    }
+  </script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.31-b",
-  "date": "31/12/2026",
+  "version": "2027.01.01-a",
+  "date": "01/01/2027",
   "notes": [
-    "Các khối (thẻ số liệu, thẻ khách hàng, khung Tổng quan) nổi lên và phóng to khi rê chuột",
-    "Hiệu ứng chạy cả khi Windows tắt 'Hiệu ứng hoạt hình'",
-    "Hiệu ứng phóng to biểu tượng, menu, nút bấm (2026.12.31-a)"
+    "Sửa lỗi mở app hiện dòng “Đây là mã nguồn Index…”: trang tự chuyển sang trang mở app",
+    "Thêm trang mở app dự phòng app.html",
+    "Các khối nổi lên và phóng to khi rê chuột (2026.12.31-b)"
   ]
 }
