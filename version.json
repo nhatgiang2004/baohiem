@@ -1,9 +1,8 @@
 {
-  "version": "2027.01.01-a",
+  "version": "2027.01.01-b",
   "date": "01/01/2027",
   "notes": [
-    "Sửa lỗi mở app hiện dòng “Đây là mã nguồn Index…”: trang tự chuyển sang trang mở app",
-    "Thêm trang mở app dự phòng app.html",
-    "Các khối nổi lên và phóng to khi rê chuột (2026.12.31-b)"
+    "Hiệu ứng rê chuột (menu, biểu tượng, các khối) chạy cả trên laptop có màn hình cảm ứng",
+    "Sửa lỗi mở app hiện dòng “Đây là mã nguồn Index…”, thêm app.html dự phòng (2027.01.01-a)"
   ]
 }

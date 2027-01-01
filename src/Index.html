@@ -754,7 +754,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 .nav button,.nav button>svg.i,.btn,.btn-login,.sbtn,.userbtn,.menu button,.menu button>svg.i,.kpi,.band,.mtile,.ystat,.nitem,.req,.todo-item,.feat,.feat .ic,
 .thm2,.bcard,#v-dash .card,.rgroup .card,.ycard,.msheet-grid button,.msheet-grid button .ic,.icon-btn,.as-det,.x,.fab,.logo,.av,.pill,.seg button,.chips button,.as-r,.imp-cta,.inst-card,.lg-tile,.eye,.linkbtn,.phone,.bankcard,.prod{
   transition:transform .22s var(--zoom-ease),box-shadow .22s ease,background-color .18s ease,color .18s ease,filter .18s ease}
-@media (hover:hover) and (pointer:fine){
+@media (any-hover:hover){
   /* menu trái: mục phóng nhẹ, biểu tượng nảy to hơn */
   .nav button:hover{transform:translateX(3px) scale(1.03)}
   .nav button:hover>svg.i{transform:scale(1.18) rotate(-4deg);box-shadow:0 6px 16px rgba(0,0,0,.28)}
@@ -786,7 +786,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
   tbody tr{transition:background-color .15s ease}
 }
 /* điện thoại: nhấn vào thì thu nhỏ rồi bật lại */
-@media (hover:none){
+@media (any-hover:none){
   .nav button:active>svg.i,.msheet-grid button:active .ic{transform:scale(.86)}
   .btn:active,.btn-login:active,.kpi:active,.bcard:active,.mtile:active,.thm2:active,.msheet-grid button:active,.fab:active,.icon-btn:active{transform:scale(.96)}
 }
@@ -849,7 +849,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 <!-- ============ SPLASH ============ -->
 <div id="splash" class="splash"><div style="text-align:center;max-width:420px;padding:0 20px">
   <div class="spinner"></div><div id="splashText">Đang tải…</div>
-  <div class="small muted" style="margin-top:6px;opacity:.7">Phiên bản <span class="appver">2027.01.01-a</span> · <span id="splashSec">0</span>s</div>
+  <div class="small muted" style="margin-top:6px;opacity:.7">Phiên bản <span class="appver">2027.01.01-b</span> · <span id="splashSec">0</span>s</div>
   <div class="alert err" id="splashErr" hidden style="margin-top:16px;text-align:left;word-break:break-word"></div>
   <div id="splashAct" hidden style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
     <button class="btn" type="button" id="splashReload">Tải lại trang</button>
@@ -923,7 +923,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
       <button class="btn-login" type="submit" id="lgBtn"><span>Đăng nhập</span><svg class="i"><use href="#i-arrow"/></svg></button>
       <p class="lg-forgot"><button type="button" class="linkbtn" id="btnForgot">Quên mật khẩu?</button> <span id="forgotHint">Gửi yêu cầu hỗ trợ qua Zalo cho quản trị viên.</span></p>
       <div class="auth-foot" id="authFoot"></div>
-      <div class="small muted" style="text-align:center;opacity:.6">Phiên bản <span class="appver">2027.01.01-a</span></div>
+      <div class="small muted" style="text-align:center;opacity:.6">Phiên bản <span class="appver">2027.01.01-b</span></div>
     </form>
 
     <!-- forced password change -->
@@ -1729,7 +1729,7 @@ label.ck input{margin-top:2px;accent-color:var(--accent)}
 (function(){
 "use strict";
 try{
-const APP_VER="2027.01.01-a";   /* phải trùng SERVER_VER trong Code.gs */
+const APP_VER="2027.01.01-b";   /* phải trùng SERVER_VER trong Code.gs */
 const STATUSES=["Đã mua","Đã liên hệ","Chưa liên hệ","Đã nộp","Chưa nộp"];
 const STATUS_T={"Đã mua":"t-good","Đã nộp":"t-good","Đã liên hệ":"t-info","Chưa liên hệ":"t-warn","Chưa nộp":"t-bad"};
 const STATUS_C={"Đã mua":"var(--good)","Đã nộp":"color-mix(in srgb,var(--good) 55%,var(--surface))","Đã liên hệ":"var(--info)","Chưa liên hệ":"var(--warn)","Chưa nộp":"var(--bad)"};
@@ -2361,9 +2361,9 @@ function renderBgPrev(){
 
 /* ---------- Thông báo phiên bản mới (mọi người) ---------- */
 const APP_NOTES=[
-  "Sửa lỗi mở app hiện dòng “Đây là mã nguồn Index…”: trang mở app nay tự chuyển đúng chỗ",
-  "Các khối nổi lên và phóng to khi rê chuột; hiệu ứng chạy cả khi Windows tắt hiệu ứng hoạt hình (2026.12.31)",
-  "Bản 2026.12.14: màn đăng nhập mới, ảnh nền đổi theo tuần, bộ màu giao diện 7 mẫu, biểu tượng theo logo, dock điện thoại"
+  "Hiệu ứng rê chuột chạy cả trên laptop có màn hình cảm ứng",
+  "Sửa lỗi mở app hiện dòng “Đây là mã nguồn Index…” (2027.01.01-a)",
+  "Các khối, menu, biểu tượng nổi lên và phóng to khi rê chuột (2026.12.31)"
 ];
 function whatsNew(force){
   let seen="";try{seen=localStorage.getItem("bh_seen_ver")||""}catch(e){}
