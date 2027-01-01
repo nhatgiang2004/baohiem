@@ -1280,7 +1280,7 @@ function clearResetRequest(token, username) {
 /* ======================= Cấu hình đơn vị ======================= */
 
 // Phiên bản mã nguồn: phải trùng APP_VER trong Index (cảnh báo khi chỉ dán 1 trong 2 file)
-const SERVER_VER = '2027.01.01-b';
+const SERVER_VER = '2027.01.01-c';
 // Nơi đăng phiên bản mới (GitHub Pages) và mã nguồn để cập nhật
 const UPDATE_URL = 'https://nhatgiang2004.github.io/baohiem/version.json';
 const SOURCE_URL = 'https://raw.githubusercontent.com/nhatgiang2004/baohiem/main/src/';
